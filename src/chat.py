@@ -1,10 +1,17 @@
 import logging
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Generator, Iterable, List, Optional
 
-import ollama
 import streamlit as st
 
-from src.constants import ASSYMETRIC_EMBEDDING, OLLAMA_MODEL_NAME
+from src.constants import (
+    ASSYMETRIC_EMBEDDING,
+    DEEPSEEK_API_BASE,
+    DEEPSEEK_API_KEY,
+    DEEPSEEK_MODEL_NAME,
+    LLM_PROVIDER,
+    OLLAMA_API_BASE,
+    OLLAMA_MODEL_NAME,
+)
 from src.embeddings import get_embedding_model
 from src.opensearch import hybrid_search
 from src.utils import setup_logging
@@ -14,57 +21,121 @@ setup_logging()
 logger = logging.getLogger(__name__)
 
 
-@st.cache_resource(show_spinner=False)
-def ensure_model_pulled(model: str) -> bool:
-    """
-    Ensures that the specified model is pulled and available locally.
+# ---------------------------------------------------------------------------
+# Provider boilerplate — each provider implements this interface:
+#   chat_stream(model: str, messages: list, temperature: float) -> iterable
+# ---------------------------------------------------------------------------
 
-    Args:
-        model (str): The name of the model to ensure is available.
 
-    Returns:
-        bool: True if the model is available or successfully pulled, False if an error occurs.
-    """
+def _get_deepseek_client():
+    """Lazy-import & return an OpenAI client pointed at DeepSeek's API."""
     try:
-        available_models = ollama.list()
-        if model not in available_models:
-            logger.info(f"Model {model} not found locally. Pulling the model...")
-            ollama.pull(model)
-            logger.info(f"Model {model} has been pulled and is now available locally.")
-        else:
-            logger.info(f"Model {model} is already available locally.")
-    except ollama.ResponseError as e:
-        logger.error(f"Error checking or pulling model: {e.error}")
-        return False
-    return True
+        from openai import OpenAI
+    except ImportError:
+        raise ImportError(
+            "The `openai` package is required for DeepSeek. "
+            "Run: pip install openai"
+        )
+    if not DEEPSEEK_API_KEY:
+        raise ValueError(
+            "DEEPSEEK_API_KEY is not set. "
+            "Get your key from https://platform.deepseek.com/api_keys "
+            "and set it as an environment variable or in constants.py"
+        )
+    return OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_API_BASE)
 
 
-def run_llama_streaming(prompt: str, temperature: float) -> Optional[Iterable[str]]: 
+def _deepseek_stream(
+    model: str, messages: List[Dict[str, str]], temperature: float
+) -> Generator[str, None, None]:
+    """Stream a response from DeepSeek's API, yielding content tokens."""
+    client = _get_deepseek_client()
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=temperature,
+        stream=True,
+    )
+    for chunk in response:
+        delta = chunk.choices[0].delta if chunk.choices else None
+        if delta and delta.content:
+            yield delta.content
+
+
+def _ollama_stream(
+    model: str, messages: List[Dict[str, str]], temperature: float
+) -> Generator[str, None, None]:
+    """Stream a response from a local Ollama instance, yielding content tokens."""
+    try:
+        import ollama
+    except ImportError:
+        raise ImportError(
+            "The `ollama` package is required for the Ollama provider. "
+            "Run: pip install ollama"
+        )
+
+    response = ollama.chat(
+        model=model,
+        messages=messages,
+        stream=True,
+        options={"temperature": temperature},
+    )
+    for chunk in response:
+        if isinstance(chunk, dict) and "message" in chunk:
+            content = chunk["message"].get("content", "")
+            if content:
+                yield content
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+
+def run_llm_streaming(
+    prompt: str, temperature: float
+) -> Optional[Iterable[str]]:
     """
-    Uses Ollama's Python library to run the LLaMA model with streaming enabled.
+    Route a prompt to the configured LLM provider and return a token
+    generator.  Each yielded item is a plain string of response content.
 
     Args:
-        prompt (str): The prompt to send to the model.
+        prompt (str): The full prompt to send to the model.
         temperature (float): The response generation temperature.
 
     Returns:
-        Optional[Iterable[str]]: A generator yielding response chunks as strings, or None if an error occurs.
+        Optional[Iterable[str]]: Generator yielding text tokens, or None on error.
     """
+    provider = LLM_PROVIDER.lower()
 
-    try:
-        # Now attempt to stream the response from the model
-        logger.info("Streaming response from LLaMA model.")
-        stream = ollama.chat(
-            model=OLLAMA_MODEL_NAME,
-            messages=[{"role": "user", "content": prompt}],
-            stream=True,
-            options={"temperature": temperature},
-        )
-    except ollama.ResponseError as e:
-        logger.error(f"Error during streaming: {e.error}")
+    if provider == "deepseek":
+        logger.info(f"Using DeepSeek provider (model: {DEEPSEEK_MODEL_NAME})")
+        try:
+            return _deepseek_stream(
+                model=DEEPSEEK_MODEL_NAME,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=temperature,
+            )
+        except Exception as e:
+            logger.error(f"DeepSeek streaming error: {e}")
+            return None
+
+    elif provider == "ollama":
+        logger.info(f"Using Ollama provider (model: {OLLAMA_MODEL_NAME})")
+        try:
+            _ensure_ollama_model()
+            return _ollama_stream(
+                model=OLLAMA_MODEL_NAME,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=temperature,
+            )
+        except Exception as e:
+            logger.error(f"Ollama streaming error: {e}")
+            return None
+
+    else:
+        logger.error(f"Unknown LLM_PROVIDER: {LLM_PROVIDER}")
         return None
-
-    return stream
 
 
 def prompt_template(query: str, context: str, history: List[Dict[str, str]]) -> str:
@@ -77,7 +148,7 @@ def prompt_template(query: str, context: str, history: List[Dict[str, str]]) -> 
         history (List[Dict[str, str]]): Conversation history to include in the prompt.
 
     Returns:
-        str: Constructed prompt for Ollama model.
+        str: Constructed prompt for LLM model.
     """
     prompt = "You are a knowledgeable chatbot assistant. "
     if context:
@@ -110,7 +181,9 @@ def generate_response_streaming(
     chat_history: Optional[List[Dict[str, str]]] = None,
 ) -> Optional[Iterable[str]]:
     """
-    Generates a chatbot response by performing hybrid search and incorporating conversation history.
+    Generates a chatbot response by performing hybrid search and
+    incorporating conversation history.  Routes to the configured LLM
+    provider (DeepSeek, Ollama, etc.).
 
     Args:
         query (str): The user's query.
@@ -120,7 +193,8 @@ def generate_response_streaming(
         chat_history (Optional[List[Dict[str, str]]]): List of chat history messages.
 
     Returns:
-        Optional[Iterable[str]]: A generator yielding response chunks as strings, or None if an error occurs.
+        Optional[Iterable[str]]: A generator yielding response chunks as strings,
+                                 or None if an error occurs.
     """
     chat_history = chat_history or []
     max_history_messages = 10
@@ -148,4 +222,33 @@ def generate_response_streaming(
     # Generate prompt using the prompt_template function
     prompt = prompt_template(query, context, history)
 
-    return run_llama_streaming(prompt, temperature)
+    return run_llm_streaming(prompt, temperature)
+
+
+# ---------------------------------------------------------------------------
+# Ollama-specific helpers
+# ---------------------------------------------------------------------------
+
+
+def _ensure_ollama_model() -> bool:
+    """
+    Ensure the Ollama model is pulled locally.  Called automatically when
+    the Ollama provider is selected.
+
+    Returns:
+        bool: True if the model is available.
+    """
+    try:
+        import ollama
+
+        available = ollama.list()
+        if OLLAMA_MODEL_NAME not in available:
+            logger.info(f"Model {OLLAMA_MODEL_NAME} not found locally. Pulling...")
+            ollama.pull(OLLAMA_MODEL_NAME)
+            logger.info(f"Model {OLLAMA_MODEL_NAME} pulled successfully.")
+        else:
+            logger.info(f"Model {OLLAMA_MODEL_NAME} already available.")
+        return True
+    except Exception as e:
+        logger.error(f"Failed to ensure Ollama model: {e}")
+        return False

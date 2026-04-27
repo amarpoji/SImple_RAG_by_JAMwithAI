@@ -4,12 +4,11 @@ import os
 import streamlit as st
 
 from src.chat import (  # type: ignore
-    ensure_model_pulled,
     generate_response_streaming,
     get_embedding_model,
 )
 from src.ingestion import create_index, get_opensearch_client
-from src.constants import OLLAMA_MODEL_NAME, OPENSEARCH_INDEX
+from src.constants import LLM_PROVIDER, OPENSEARCH_INDEX
 from src.utils import setup_logging
 
 # Initialize logger
@@ -46,6 +45,9 @@ def render_chatbot_page() -> None:
     # Set up a placeholder at the very top of the main content area
     st.title("Jam with AI - Chatbot 🤖")
     model_loading_placeholder = st.empty()
+
+    # Show which LLM provider is active
+    st.caption(f"🧠 LLM Provider: **{LLM_PROVIDER.capitalize()}**")
 
     # Initialize session state variables for chatbot settings
     if "use_hybrid_search" not in st.session_state:
@@ -115,12 +117,11 @@ def render_chatbot_page() -> None:
     with model_loading_placeholder.container():
         st.spinner("Loading models for chat...")
 
-    # Load models if not already loaded
+    # Load embedding model if not already loaded
     if "embedding_models_loaded" not in st.session_state:
         with model_loading_placeholder:
-            with st.spinner("Loading Embedding and Ollama models for Hybrid Search..."):
+            with st.spinner("Loading Embedding model for Hybrid Search..."):
                 get_embedding_model()
-                ensure_model_pulled(OLLAMA_MODEL_NAME)
                 st.session_state["embedding_models_loaded"] = True
         logger.info("Embedding model loaded.")
         model_loading_placeholder.empty()
@@ -158,15 +159,10 @@ def render_chatbot_page() -> None:
             # Stream response content if response_stream is valid
             if response_stream is not None:
                 for chunk in response_stream:
-                    if (
-                        isinstance(chunk, dict)
-                        and "message" in chunk
-                        and "content" in chunk["message"]
-                    ):
-                        response_text += chunk["message"]["content"]
+                    # chunk is a plain string from both DeepSeek and Ollama providers
+                    if chunk:
+                        response_text += chunk
                         response_placeholder.markdown(response_text + "▌")
-                    else:
-                        logger.error("Unexpected chunk format in response stream.")
 
             response_placeholder.markdown(response_text)
             st.session_state["chat_history"].append(

@@ -1,0 +1,72 @@
+
+<style>
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+.step-row { display: flex; align-items: flex-start; gap: 12px; }
+.step-body { flex: 1; }
+.step-title { font-size: 14px; font-weight: 500; margin: 0 0 3px; color: var(--color-text-primary); }
+.step-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px; line-height: 1.5; }
+.code-pill { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+.arrow-down { text-align: center; font-size: 16px; color: var(--color-text-tertiary); margin: 4px 0; }
+.tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; display: inline-block; }
+</style>
+
+<h2 class="sr-only">OpenSearch indexing explained as a library analogy</h2>
+
+<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0;">
+
+  <div class="card step-row">
+    <div class="step-num" style="background:#E6F1FB;color:#0C447C;">1</div>
+    <div class="step-body">
+      <p class="step-title">Build the room blueprint &nbsp;<span class="tag" style="background:#E6F1FB;color:#0C447C;">load_index_config()</span></p>
+      <p class="step-sub">Before you can store books, you need to design the room — how many shelves, what labels, what size. This reads a JSON blueprint and fills in one missing detail: how many dimensions each embedding vector has.</p>
+      <span class="code-pill">index_config.json → inject EMBEDDING_DIMENSION</span>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <div class="card step-row">
+    <div class="step-num" style="background:#E1F5EE;color:#085041;">2</div>
+    <div class="step-body">
+      <p class="step-title">Build the room (once) &nbsp;<span class="tag" style="background:#E1F5EE;color:#085041;">create_index()</span></p>
+      <p class="step-sub">Check if the room already exists. If yes — do nothing, walk away. If no — construct it using the blueprint. You only ever do this once. Running it twice is safe because of the existence check.</p>
+      <span class="code-pill">indices.exists() → indices.create()</span>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <div class="card step-row">
+    <div class="step-num" style="background:#FAEEDA;color:#633806;">3</div>
+    <div class="step-body">
+      <p class="step-title">Stamp each book, then shelve them all at once &nbsp;<span class="tag" style="background:#FAEEDA;color:#633806;">bulk_index_documents()</span></p>
+      <p class="step-sub">For every document chunk: give it an ID, convert its vector to a plain list, and optionally stamp it with <span class="code-pill">"passage: "</span> so the AI model knows it's a document (not a search query). Then send every book to the shelf in one trip — that's the bulk operation. Way faster than one trip per book.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <span class="code-pill">embedding.tolist()</span>
+        <span class="code-pill">ASSYMETRIC_EMBEDDING → prefix</span>
+        <span class="code-pill">helpers.bulk()</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓ (when needed)</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div class="card step-row">
+      <div class="step-num" style="background:#FCEBEB;color:#791F1F;">✕</div>
+      <div class="step-body">
+        <p class="step-title">Tear down the room</p>
+        <p class="step-sub" style="font-size:12px;"><span class="code-pill">delete_index()</span><br>Wipe everything — all books, all shelves. Reset from scratch.</p>
+      </div>
+    </div>
+    <div class="card step-row">
+      <div class="step-num" style="background:#FCEBEB;color:#791F1F;">✕</div>
+      <div class="step-body">
+        <p class="step-title">Remove one book's copies</p>
+        <p class="step-sub" style="font-size:12px;"><span class="code-pill">delete_documents_by_document_name()</span><br>Find every chunk from one PDF and remove them. Used when a file is re-uploaded or deleted.</p>
+      </div>
+    </div>
+  </div>
+
+</div>

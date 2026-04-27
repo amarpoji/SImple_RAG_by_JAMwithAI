@@ -1,0 +1,527 @@
+2026-04-26 15:39:53,288 - INFO - Applied custom CSS styling.
+2026-04-26 15:39:55,353 - INFO - Logo displayed.
+2026-04-26 15:39:55,356 - INFO - Displayed sidebar content.
+2026-04-26 15:39:55,357 - INFO - Displayed main welcome content.
+2026-04-26 15:40:33,669 - INFO - Applied custom CSS styling.
+2026-04-26 15:40:33,696 - INFO - Logo displayed.
+2026-04-26 15:40:33,700 - INFO - Displayed sidebar content.
+2026-04-26 15:40:33,706 - INFO - Displayed main welcome content.
+2026-04-26 15:40:52,414 - INFO - Custom CSS applied.
+2026-04-26 15:40:52,423 - INFO - OpenSearch client initialized.
+2026-04-26 15:40:52,444 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:40:52,464 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2026-04-26 15:40:52,477 - INFO - Use pytorch device_name: cpu
+2026-04-26 15:40:52,477 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2026-04-26 15:40:54,985 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2026-04-26 15:40:55,973 - INFO - PUT http://localhost:9200/documents [status:200 request:3.304s]
+2026-04-26 15:40:55,973 - INFO - Created index documents: {'acknowledged': True, 'shards_acknowledged': True, 'index': 'documents'}
+2026-04-26 15:40:56,001 - INFO - Logo displayed.
+2026-04-26 15:40:56,005 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:41:52,810 - INFO - Embedding models loaded.
+2026-04-26 15:41:52,815 - INFO - OpenSearch client initialized.
+2026-04-26 15:41:52,818 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:41:53,178 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-04-26 15:41:53,179 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2026-04-26 15:41:53,245 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.426s]
+2026-04-26 15:41:53,245 - INFO - Index documents already exists.
+2026-04-26 15:41:53,885 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.639s]
+2026-04-26 15:41:53,885 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:41:54,250 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2026-04-26 15:41:54,251 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2026-04-26 15:41:54,252 - INFO - Embedding model loaded.
+2026-04-26 15:48:00,284 - INFO - OpenSearch client initialized.
+2026-04-26 15:48:00,286 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:48:00,323 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.036s]
+2026-04-26 15:48:00,324 - INFO - Index documents already exists.
+2026-04-26 15:48:00,553 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.229s]
+2026-04-26 15:48:00,554 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:48:00,564 - INFO - File 'ziarah_mekah.pdf' saved to 'uploaded_files\ziarah_mekah.pdf'.
+2026-04-26 15:48:06,471 - INFO - Text cleaned.
+2026-04-26 15:48:06,472 - INFO - Text prepared for chunking.
+2026-04-26 15:48:06,475 - INFO - Text split into 69 chunks with chunk size 300 and overlap 100.
+2026-04-26 15:50:53,627 - INFO - Generated embeddings for 69 text chunks.
+2026-04-26 15:50:53,628 - INFO - OpenSearch client initialized.
+2026-04-26 15:50:55,256 - INFO - POST http://localhost:9200/_bulk [status:200 request:1.416s]
+2026-04-26 15:50:55,258 - INFO - Bulk indexed 69 documents into index documents with 0 errors.
+2026-04-26 15:50:55,259 - INFO - File 'ziarah_mekah.pdf' uploaded and indexed.
+2026-04-26 15:52:12,545 - INFO - Custom CSS applied.
+2026-04-26 15:52:12,551 - INFO - OpenSearch client initialized.
+2026-04-26 15:52:12,556 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:52:12,592 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.035s]
+2026-04-26 15:52:12,593 - INFO - Index documents already exists.
+2026-04-26 15:52:12,625 - INFO - Logo displayed.
+2026-04-26 15:52:12,628 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:53:01,664 - INFO - Custom CSS applied.
+2026-04-26 15:53:01,684 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:01,686 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:53:01,883 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.196s]
+2026-04-26 15:53:01,883 - INFO - Index documents already exists.
+2026-04-26 15:53:01,911 - INFO - Logo displayed.
+2026-04-26 15:53:01,914 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:53:01,920 - INFO - User input received.
+2026-04-26 15:53:01,928 - INFO - Performing hybrid search.
+2026-04-26 15:53:02,215 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:05,413 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:3.196s]
+2026-04-26 15:53:05,413 - INFO - Hybrid search completed for query 'can u tell me about ji'ranah' with top_k=5.
+2026-04-26 15:53:05,413 - INFO - Hybrid search completed.
+2026-04-26 15:53:05,413 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 15:53:05,414 - INFO - Streaming response from LLaMA model.
+2026-04-26 15:53:40,095 - INFO - Custom CSS applied.
+2026-04-26 15:53:40,167 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:40,171 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:53:40,324 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.152s]
+2026-04-26 15:53:40,325 - INFO - Index documents already exists.
+2026-04-26 15:53:40,377 - INFO - Logo displayed.
+2026-04-26 15:53:40,396 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:53:40,564 - INFO - Embedding model loaded.
+2026-04-26 15:53:44,122 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:44,124 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:53:44,310 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.186s]
+2026-04-26 15:53:44,311 - INFO - Index documents already exists.
+2026-04-26 15:53:45,168 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.856s]
+2026-04-26 15:53:45,168 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:53:56,026 - INFO - Custom CSS applied.
+2026-04-26 15:53:56,050 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:56,052 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:53:56,236 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.184s]
+2026-04-26 15:53:56,237 - INFO - Index documents already exists.
+2026-04-26 15:53:56,269 - INFO - Logo displayed.
+2026-04-26 15:53:56,277 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:53:56,282 - INFO - User input received.
+2026-04-26 15:53:56,287 - INFO - Performing hybrid search.
+2026-04-26 15:53:57,016 - INFO - OpenSearch client initialized.
+2026-04-26 15:53:57,715 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.697s]
+2026-04-26 15:53:57,716 - INFO - Hybrid search completed for query 'hello' with top_k=5.
+2026-04-26 15:53:57,716 - INFO - Hybrid search completed.
+2026-04-26 15:53:57,716 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 15:53:57,716 - INFO - Streaming response from LLaMA model.
+2026-04-26 15:54:10,817 - INFO - Custom CSS applied.
+2026-04-26 15:54:11,196 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:11,198 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:11,620 - INFO - Custom CSS applied.
+2026-04-26 15:54:11,999 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:12,049 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:12,769 - INFO - Custom CSS applied.
+2026-04-26 15:54:13,152 - INFO - Custom CSS applied.
+2026-04-26 15:54:13,632 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:13,633 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:15,384 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:17,063 - INFO - HEAD http://localhost:9200/documents [status:200 request:5.864s]
+2026-04-26 15:54:17,063 - INFO - Index documents already exists.
+2026-04-26 15:54:17,723 - INFO - HEAD http://localhost:9200/documents [status:200 request:5.673s]
+2026-04-26 15:54:17,723 - INFO - Index documents already exists.
+2026-04-26 15:54:18,151 - INFO - HEAD http://localhost:9200/documents [status:200 request:2.765s]
+2026-04-26 15:54:18,151 - INFO - Index documents already exists.
+2026-04-26 15:54:18,184 - INFO - Logo displayed.
+2026-04-26 15:54:18,188 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:54:31,043 - INFO - Custom CSS applied.
+2026-04-26 15:54:31,245 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:31,256 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:31,321 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.064s]
+2026-04-26 15:54:31,322 - INFO - Index documents already exists.
+2026-04-26 15:54:31,354 - INFO - Logo displayed.
+2026-04-26 15:54:31,358 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:54:31,370 - INFO - User input received.
+2026-04-26 15:54:31,418 - INFO - Performing hybrid search.
+2026-04-26 15:54:37,447 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:38,056 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:38,062 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:38,950 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:1.501s]
+2026-04-26 15:54:38,950 - INFO - Hybrid search completed for query 'can u tell me about ji'ranah' with top_k=7.
+2026-04-26 15:54:38,950 - INFO - Hybrid search completed.
+2026-04-26 15:54:38,951 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 15:54:38,951 - INFO - Streaming response from LLaMA model.
+2026-04-26 15:54:39,635 - INFO - HEAD http://localhost:9200/documents [status:200 request:1.572s]
+2026-04-26 15:54:39,635 - INFO - Index documents already exists.
+2026-04-26 15:54:39,858 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.222s]
+2026-04-26 15:54:39,859 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:54:42,212 - INFO - Custom CSS applied.
+2026-04-26 15:54:42,236 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:42,240 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:42,939 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.698s]
+2026-04-26 15:54:42,954 - INFO - Index documents already exists.
+2026-04-26 15:54:43,154 - INFO - Logo displayed.
+2026-04-26 15:54:43,188 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:54:45,842 - INFO - OpenSearch client initialized.
+2026-04-26 15:54:45,859 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:54:45,988 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.128s]
+2026-04-26 15:54:45,988 - INFO - Index documents already exists.
+2026-04-26 15:54:46,084 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.095s]
+2026-04-26 15:54:46,084 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:56:11,239 - INFO - Custom CSS applied.
+2026-04-26 15:56:11,412 - INFO - OpenSearch client initialized.
+2026-04-26 15:56:11,415 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:56:11,735 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.320s]
+2026-04-26 15:56:11,736 - INFO - Index documents already exists.
+2026-04-26 15:56:11,764 - INFO - Logo displayed.
+2026-04-26 15:56:11,766 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:56:14,969 - INFO - OpenSearch client initialized.
+2026-04-26 15:56:14,975 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:56:15,101 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.125s]
+2026-04-26 15:56:15,101 - INFO - Index documents already exists.
+2026-04-26 15:56:15,166 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.065s]
+2026-04-26 15:56:15,167 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 15:56:53,799 - INFO - Custom CSS applied.
+2026-04-26 15:56:53,827 - INFO - OpenSearch client initialized.
+2026-04-26 15:56:53,830 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:56:54,021 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.191s]
+2026-04-26 15:56:54,021 - INFO - Index documents already exists.
+2026-04-26 15:56:54,053 - INFO - Logo displayed.
+2026-04-26 15:56:54,055 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:57:31,387 - INFO - Custom CSS applied.
+2026-04-26 15:57:31,635 - INFO - OpenSearch client initialized.
+2026-04-26 15:57:31,637 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:57:32,343 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.706s]
+2026-04-26 15:57:32,343 - INFO - Index documents already exists.
+2026-04-26 15:57:32,373 - INFO - Logo displayed.
+2026-04-26 15:57:32,375 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:57:32,383 - INFO - User input received.
+2026-04-26 15:57:32,425 - INFO - Performing hybrid search.
+2026-04-26 15:57:34,211 - INFO - OpenSearch client initialized.
+2026-04-26 15:57:34,442 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.229s]
+2026-04-26 15:57:34,442 - INFO - Hybrid search completed for query 'tell me about ji'ranah' with top_k=7.
+2026-04-26 15:57:34,443 - INFO - Hybrid search completed.
+2026-04-26 15:57:34,443 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 15:57:34,443 - INFO - Streaming response from LLaMA model.
+2026-04-26 15:59:22,303 - INFO - Custom CSS applied.
+2026-04-26 15:59:22,585 - INFO - OpenSearch client initialized.
+2026-04-26 15:59:22,601 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 15:59:24,217 - INFO - HEAD http://localhost:9200/documents [status:200 request:1.616s]
+2026-04-26 15:59:24,218 - INFO - Index documents already exists.
+2026-04-26 15:59:24,249 - INFO - Logo displayed.
+2026-04-26 15:59:24,252 - INFO - Sidebar configured with headers and footer.
+2026-04-26 15:59:39,465 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 16:02:07,097 - INFO - Custom CSS applied.
+2026-04-26 16:02:07,102 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:07,104 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:07,316 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.209s]
+2026-04-26 16:02:07,316 - INFO - Index documents already exists.
+2026-04-26 16:02:07,346 - INFO - Logo displayed.
+2026-04-26 16:02:07,348 - INFO - Sidebar configured with headers and footer.
+2026-04-26 16:02:09,569 - INFO - Custom CSS applied.
+2026-04-26 16:02:09,712 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:09,713 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:09,824 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.110s]
+2026-04-26 16:02:09,824 - INFO - Index documents already exists.
+2026-04-26 16:02:12,747 - INFO - Custom CSS applied.
+2026-04-26 16:02:12,800 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:12,803 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:12,912 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.109s]
+2026-04-26 16:02:12,912 - INFO - Index documents already exists.
+2026-04-26 16:02:12,942 - INFO - Logo displayed.
+2026-04-26 16:02:12,944 - INFO - Sidebar configured with headers and footer.
+2026-04-26 16:02:13,044 - INFO - Embedding model loaded.
+2026-04-26 16:02:16,080 - INFO - Custom CSS applied.
+2026-04-26 16:02:16,099 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:16,103 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:16,259 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.156s]
+2026-04-26 16:02:16,259 - INFO - Index documents already exists.
+2026-04-26 16:02:16,769 - INFO - Custom CSS applied.
+2026-04-26 16:02:16,863 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:16,866 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:16,949 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.083s]
+2026-04-26 16:02:16,949 - INFO - Index documents already exists.
+2026-04-26 16:02:16,989 - INFO - Logo displayed.
+2026-04-26 16:02:16,995 - INFO - Sidebar configured with headers and footer.
+2026-04-26 16:02:31,941 - INFO - Custom CSS applied.
+2026-04-26 16:02:32,060 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:32,063 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 16:02:32,214 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.151s]
+2026-04-26 16:02:32,214 - INFO - Index documents already exists.
+2026-04-26 16:02:32,242 - INFO - Logo displayed.
+2026-04-26 16:02:32,244 - INFO - Sidebar configured with headers and footer.
+2026-04-26 16:02:32,247 - INFO - User input received.
+2026-04-26 16:02:32,264 - INFO - Performing hybrid search.
+2026-04-26 16:02:36,391 - INFO - OpenSearch client initialized.
+2026-04-26 16:02:36,527 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.134s]
+2026-04-26 16:02:36,527 - INFO - Hybrid search completed for query 'ji'ranah' with top_k=3.
+2026-04-26 16:02:36,527 - INFO - Hybrid search completed.
+2026-04-26 16:02:36,527 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 16:02:36,527 - INFO - Streaming response from LLaMA model.
+2026-04-26 19:48:39,532 - INFO - Custom CSS applied.
+2026-04-26 19:48:39,537 - INFO - OpenSearch client initialized.
+2026-04-26 19:48:39,540 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:48:39,568 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.027s]
+2026-04-26 19:48:39,568 - INFO - Index documents already exists.
+2026-04-26 19:48:39,598 - INFO - Logo displayed.
+2026-04-26 19:48:39,602 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:48:39,608 - INFO - Embedding model loaded.
+2026-04-26 19:48:57,919 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 19:50:26,814 - INFO - Custom CSS applied.
+2026-04-26 19:50:27,107 - INFO - OpenSearch client initialized.
+2026-04-26 19:50:27,109 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:50:27,231 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.122s]
+2026-04-26 19:50:27,231 - INFO - Index documents already exists.
+2026-04-26 19:50:27,261 - INFO - Logo displayed.
+2026-04-26 19:50:27,264 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:50:52,047 - INFO - Custom CSS applied.
+2026-04-26 19:50:52,056 - INFO - OpenSearch client initialized.
+2026-04-26 19:50:52,072 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:50:52,159 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.086s]
+2026-04-26 19:50:52,159 - INFO - Index documents already exists.
+2026-04-26 19:50:52,190 - INFO - Logo displayed.
+2026-04-26 19:50:52,192 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:50:52,195 - INFO - User input received.
+2026-04-26 19:50:52,224 - INFO - Performing hybrid search.
+2026-04-26 19:50:53,558 - INFO - OpenSearch client initialized.
+2026-04-26 19:50:53,663 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.102s]
+2026-04-26 19:50:53,663 - INFO - Hybrid search completed for query 'ji'ranah' with top_k=3.
+2026-04-26 19:50:53,663 - INFO - Hybrid search completed.
+2026-04-26 19:50:53,664 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 19:50:53,664 - INFO - Streaming response from LLaMA model.
+2026-04-26 19:52:10,259 - INFO - Applied custom CSS styling.
+2026-04-26 19:52:10,325 - INFO - Logo displayed.
+2026-04-26 19:52:10,335 - INFO - Displayed sidebar content.
+2026-04-26 19:52:10,337 - INFO - Displayed main welcome content.
+2026-04-26 19:52:18,189 - INFO - Custom CSS applied.
+2026-04-26 19:52:18,206 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:18,209 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:18,338 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.128s]
+2026-04-26 19:52:18,339 - INFO - Index documents already exists.
+2026-04-26 19:52:18,368 - INFO - Logo displayed.
+2026-04-26 19:52:18,372 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:52:18,451 - INFO - Embedding model loaded.
+2026-04-26 19:52:24,007 - INFO - Custom CSS applied.
+2026-04-26 19:52:24,067 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:24,070 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:24,175 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.105s]
+2026-04-26 19:52:24,176 - INFO - Index documents already exists.
+2026-04-26 19:52:24,204 - INFO - Logo displayed.
+2026-04-26 19:52:24,207 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:52:24,212 - INFO - User input received.
+2026-04-26 19:52:24,301 - INFO - Performing hybrid search.
+2026-04-26 19:52:25,077 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:25,512 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.433s]
+2026-04-26 19:52:25,514 - INFO - Hybrid search completed for query 'hi how are you' with top_k=5.
+2026-04-26 19:52:25,515 - INFO - Hybrid search completed.
+2026-04-26 19:52:25,515 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 19:52:25,515 - INFO - Streaming response from LLaMA model.
+2026-04-26 19:52:34,317 - INFO - Custom CSS applied.
+2026-04-26 19:52:34,400 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:34,404 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:34,490 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.086s]
+2026-04-26 19:52:34,490 - INFO - Index documents already exists.
+2026-04-26 19:52:35,056 - INFO - Custom CSS applied.
+2026-04-26 19:52:35,076 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:35,078 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:35,161 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.083s]
+2026-04-26 19:52:35,162 - INFO - Index documents already exists.
+2026-04-26 19:52:35,192 - INFO - Logo displayed.
+2026-04-26 19:52:35,194 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:52:35,869 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:35,872 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:35,896 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.024s]
+2026-04-26 19:52:35,896 - INFO - Index documents already exists.
+2026-04-26 19:52:36,071 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.174s]
+2026-04-26 19:52:36,071 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 19:52:38,503 - INFO - Custom CSS applied.
+2026-04-26 19:52:38,627 - INFO - OpenSearch client initialized.
+2026-04-26 19:52:38,667 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:52:38,812 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.144s]
+2026-04-26 19:52:38,812 - INFO - Index documents already exists.
+2026-04-26 19:52:39,089 - INFO - Logo displayed.
+2026-04-26 19:52:39,120 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:53:01,589 - INFO - Custom CSS applied.
+2026-04-26 19:53:01,592 - INFO - OpenSearch client initialized.
+2026-04-26 19:53:01,595 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:53:01,786 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.191s]
+2026-04-26 19:53:01,787 - INFO - Index documents already exists.
+2026-04-26 19:53:01,814 - INFO - Logo displayed.
+2026-04-26 19:53:01,817 - INFO - Sidebar configured with headers and footer.
+2026-04-26 19:53:01,826 - INFO - User input received.
+2026-04-26 19:53:01,855 - INFO - Performing hybrid search.
+2026-04-26 19:53:02,588 - INFO - OpenSearch client initialized.
+2026-04-26 19:53:02,744 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.153s]
+2026-04-26 19:53:02,744 - INFO - Hybrid search completed for query 'hi how are you doing' with top_k=4.
+2026-04-26 19:53:02,744 - INFO - Hybrid search completed.
+2026-04-26 19:53:02,745 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 19:53:02,745 - INFO - Streaming response from LLaMA model.
+2026-04-26 19:56:26,657 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 19:56:36,002 - INFO - OpenSearch client initialized.
+2026-04-26 19:56:36,025 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 19:56:36,187 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.150s]
+2026-04-26 19:56:36,187 - INFO - Index documents already exists.
+2026-04-26 19:56:36,373 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.185s]
+2026-04-26 19:56:36,373 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 19:57:55,160 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 19:57:55,974 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 20:00:04,685 - INFO - Custom CSS applied.
+2026-04-26 20:00:04,725 - INFO - OpenSearch client initialized.
+2026-04-26 20:00:04,727 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:00:04,871 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.144s]
+2026-04-26 20:00:04,872 - INFO - Index documents already exists.
+2026-04-26 20:00:04,901 - INFO - Logo displayed.
+2026-04-26 20:00:04,903 - INFO - Sidebar configured with headers and footer.
+2026-04-26 20:15:31,597 - INFO - Applied custom CSS styling.
+2026-04-26 20:15:32,281 - INFO - Logo displayed.
+2026-04-26 20:15:32,284 - INFO - Displayed sidebar content.
+2026-04-26 20:15:32,286 - INFO - Displayed main welcome content.
+2026-04-26 20:16:46,585 - INFO - Custom CSS applied.
+2026-04-26 20:16:46,595 - INFO - OpenSearch client initialized.
+2026-04-26 20:16:46,597 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:16:46,630 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.032s]
+2026-04-26 20:16:46,630 - INFO - Index documents already exists.
+2026-04-26 20:16:46,657 - INFO - Logo displayed.
+2026-04-26 20:16:46,660 - INFO - Sidebar configured with headers and footer.
+2026-04-26 20:16:46,663 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2026-04-26 20:16:46,669 - INFO - Use pytorch device_name: cpu
+2026-04-26 20:16:46,670 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2026-04-26 20:16:50,059 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-04-26 20:16:50,060 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2026-04-26 20:16:51,090 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2026-04-26 20:16:51,090 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2026-04-26 20:16:51,092 - INFO - Embedding model loaded.
+2026-04-26 20:17:02,324 - INFO - Custom CSS applied.
+2026-04-26 20:17:02,441 - INFO - OpenSearch client initialized.
+2026-04-26 20:17:02,444 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:17:02,616 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.171s]
+2026-04-26 20:17:02,616 - INFO - Index documents already exists.
+2026-04-26 20:17:02,648 - INFO - Logo displayed.
+2026-04-26 20:17:02,652 - INFO - Sidebar configured with headers and footer.
+2026-04-26 20:17:02,658 - INFO - User input received.
+2026-04-26 20:17:02,740 - INFO - Performing hybrid search.
+2026-04-26 20:17:05,236 - INFO - OpenSearch client initialized.
+2026-04-26 20:17:06,049 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.810s]
+2026-04-26 20:17:06,049 - INFO - Hybrid search completed for query 'hello' with top_k=5.
+2026-04-26 20:17:06,049 - INFO - Hybrid search completed.
+2026-04-26 20:17:06,050 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 20:17:06,050 - INFO - Streaming response from LLaMA model.
+2026-04-26 20:17:20,946 - INFO - OpenSearch client initialized.
+2026-04-26 20:17:20,950 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:17:21,155 - INFO - Custom CSS applied.
+2026-04-26 20:17:21,186 - INFO - OpenSearch client initialized.
+2026-04-26 20:17:21,196 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:17:21,959 - INFO - HEAD http://localhost:9200/documents [status:200 request:1.009s]
+2026-04-26 20:17:21,959 - INFO - Index documents already exists.
+2026-04-26 20:17:23,219 - INFO - HEAD http://localhost:9200/documents [status:200 request:2.022s]
+2026-04-26 20:17:23,219 - INFO - Index documents already exists.
+2026-04-26 20:17:23,255 - INFO - Logo displayed.
+2026-04-26 20:17:23,260 - INFO - Sidebar configured with headers and footer.
+2026-04-26 20:17:28,308 - INFO - OpenSearch client initialized.
+2026-04-26 20:17:28,310 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:17:28,467 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.157s]
+2026-04-26 20:17:28,468 - INFO - Index documents already exists.
+2026-04-26 20:17:29,193 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.724s]
+2026-04-26 20:17:29,193 - INFO - Retrieved document names from OpenSearch.
+2026-04-26 20:23:33,239 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-04-26 20:44:38,299 - INFO - Custom CSS applied.
+2026-04-26 20:44:38,362 - INFO - OpenSearch client initialized.
+2026-04-26 20:44:38,365 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 20:44:38,541 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.175s]
+2026-04-26 20:44:38,541 - INFO - Index documents already exists.
+2026-04-26 20:44:38,576 - INFO - Logo displayed.
+2026-04-26 20:44:38,582 - INFO - Sidebar configured with headers and footer.
+2026-04-26 20:44:38,634 - INFO - Embedding model loaded.
+2026-04-26 21:37:49,554 - INFO - Applied custom CSS styling.
+2026-04-26 21:37:50,077 - INFO - Logo displayed.
+2026-04-26 21:37:50,081 - INFO - Displayed sidebar content.
+2026-04-26 21:37:50,083 - INFO - Displayed main welcome content.
+2026-04-26 21:38:33,070 - INFO - Custom CSS applied.
+2026-04-26 21:38:33,081 - INFO - OpenSearch client initialized.
+2026-04-26 21:38:33,083 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:38:33,463 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.379s]
+2026-04-26 21:38:33,463 - INFO - Index documents already exists.
+2026-04-26 21:38:33,490 - INFO - Logo displayed.
+2026-04-26 21:38:33,493 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:38:33,501 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2026-04-26 21:38:33,506 - INFO - Use pytorch device_name: cpu
+2026-04-26 21:38:33,506 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2026-04-26 21:38:37,240 - INFO - Embedding model loaded.
+2026-04-26 21:38:44,317 - INFO - Custom CSS applied.
+2026-04-26 21:38:44,323 - INFO - OpenSearch client initialized.
+2026-04-26 21:38:44,326 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:38:44,357 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.030s]
+2026-04-26 21:38:44,357 - INFO - Index documents already exists.
+2026-04-26 21:38:44,382 - INFO - Logo displayed.
+2026-04-26 21:38:44,385 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:38:44,389 - INFO - User input received.
+2026-04-26 21:38:44,392 - INFO - Performing hybrid search.
+2026-04-26 21:38:46,316 - INFO - OpenSearch client initialized.
+2026-04-26 21:38:47,212 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.894s]
+2026-04-26 21:38:47,213 - INFO - Hybrid search completed for query 'hello' with top_k=5.
+2026-04-26 21:38:47,213 - INFO - Hybrid search completed.
+2026-04-26 21:38:47,213 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 21:38:47,213 - INFO - Using DeepSeek provider (model: deepseek-chat)
+2026-04-26 21:42:16,903 - INFO - Applied custom CSS styling.
+2026-04-26 21:42:17,353 - INFO - Logo displayed.
+2026-04-26 21:42:17,356 - INFO - Displayed sidebar content.
+2026-04-26 21:42:17,358 - INFO - Displayed main welcome content.
+2026-04-26 21:42:52,110 - INFO - Custom CSS applied.
+2026-04-26 21:42:52,117 - INFO - OpenSearch client initialized.
+2026-04-26 21:42:52,120 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:42:52,180 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.059s]
+2026-04-26 21:42:52,181 - INFO - Index documents already exists.
+2026-04-26 21:42:52,216 - INFO - Logo displayed.
+2026-04-26 21:42:52,220 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:42:52,224 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2026-04-26 21:42:52,230 - INFO - Use pytorch device_name: cpu
+2026-04-26 21:42:52,231 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2026-04-26 21:42:56,269 - INFO - Embedding model loaded.
+2026-04-26 21:43:10,983 - INFO - Custom CSS applied.
+2026-04-26 21:43:10,988 - INFO - OpenSearch client initialized.
+2026-04-26 21:43:10,990 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:43:11,046 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.055s]
+2026-04-26 21:43:11,046 - INFO - Index documents already exists.
+2026-04-26 21:43:11,078 - INFO - Logo displayed.
+2026-04-26 21:43:11,082 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:43:11,086 - INFO - User input received.
+2026-04-26 21:43:11,092 - INFO - Performing hybrid search.
+2026-04-26 21:43:13,405 - INFO - OpenSearch client initialized.
+2026-04-26 21:43:13,698 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.292s]
+2026-04-26 21:43:13,699 - INFO - Hybrid search completed for query 'hello' with top_k=5.
+2026-04-26 21:43:13,699 - INFO - Hybrid search completed.
+2026-04-26 21:43:13,700 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 21:43:13,700 - INFO - Using DeepSeek provider (model: deepseek-chat)
+2026-04-26 21:43:19,484 - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-04-26 21:43:20,875 - INFO - Response generated and displayed.
+2026-04-26 21:43:34,451 - INFO - Custom CSS applied.
+2026-04-26 21:43:34,456 - INFO - OpenSearch client initialized.
+2026-04-26 21:43:34,460 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:43:34,518 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.058s]
+2026-04-26 21:43:34,518 - INFO - Index documents already exists.
+2026-04-26 21:43:34,543 - INFO - Logo displayed.
+2026-04-26 21:43:34,547 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:43:34,554 - INFO - User input received.
+2026-04-26 21:43:34,557 - INFO - Performing hybrid search.
+2026-04-26 21:43:34,759 - INFO - OpenSearch client initialized.
+2026-04-26 21:43:35,141 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.380s]
+2026-04-26 21:43:35,142 - INFO - Hybrid search completed for query 'can u tell me about ain zubaidah' with top_k=5.
+2026-04-26 21:43:35,142 - INFO - Hybrid search completed.
+2026-04-26 21:43:35,142 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 21:43:35,142 - INFO - Using DeepSeek provider (model: deepseek-chat)
+2026-04-26 21:43:35,623 - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-04-26 21:43:39,887 - INFO - Response generated and displayed.
+2026-04-26 21:49:23,095 - INFO - Custom CSS applied.
+2026-04-26 21:49:23,100 - INFO - OpenSearch client initialized.
+2026-04-26 21:49:23,103 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:49:23,129 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.026s]
+2026-04-26 21:49:23,129 - INFO - Index documents already exists.
+2026-04-26 21:49:23,158 - INFO - Logo displayed.
+2026-04-26 21:49:23,161 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:49:23,176 - INFO - User input received.
+2026-04-26 21:49:23,180 - INFO - Performing hybrid search.
+2026-04-26 21:49:23,419 - INFO - OpenSearch client initialized.
+2026-04-26 21:49:23,688 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.268s]
+2026-04-26 21:49:23,689 - INFO - Hybrid search completed for query 'tell me about ji'ranah' with top_k=5.
+2026-04-26 21:49:23,689 - INFO - Hybrid search completed.
+2026-04-26 21:49:23,689 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 21:49:23,690 - INFO - Using DeepSeek provider (model: deepseek-chat)
+2026-04-26 21:49:24,303 - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-04-26 21:49:26,680 - INFO - Response generated and displayed.
+2026-04-26 21:51:16,075 - INFO - Custom CSS applied.
+2026-04-26 21:51:16,081 - INFO - OpenSearch client initialized.
+2026-04-26 21:51:16,084 - INFO - Index configuration loaded from src/index_config.json.
+2026-04-26 21:51:16,132 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.047s]
+2026-04-26 21:51:16,132 - INFO - Index documents already exists.
+2026-04-26 21:51:16,168 - INFO - Logo displayed.
+2026-04-26 21:51:16,172 - INFO - Sidebar configured with headers and footer.
+2026-04-26 21:51:16,187 - INFO - User input received.
+2026-04-26 21:51:16,194 - INFO - Performing hybrid search.
+2026-04-26 21:51:16,433 - INFO - OpenSearch client initialized.
+2026-04-26 21:51:16,631 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.196s]
+2026-04-26 21:51:16,632 - INFO - Hybrid search completed for query 'how about hudaibiyah' with top_k=5.
+2026-04-26 21:51:16,632 - INFO - Hybrid search completed.
+2026-04-26 21:51:16,632 - INFO - Prompt constructed with context and conversation history.
+2026-04-26 21:51:16,632 - INFO - Using DeepSeek provider (model: deepseek-chat)
+2026-04-26 21:51:17,177 - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-04-26 21:51:22,686 - INFO - Response generated and displayed.

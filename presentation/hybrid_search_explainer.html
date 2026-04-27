@@ -1,0 +1,104 @@
+
+<style>
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.pill { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); display: inline-block; }
+.tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; display: inline-block; }
+.lane-title { font-size: 13px; font-weight: 500; margin: 0 0 6px; }
+.lane-sub { font-size: 12px; color: var(--color-text-secondary); margin: 0; line-height: 1.5; }
+.score-bar { height: 8px; border-radius: 4px; margin-top: 6px; }
+</style>
+
+<h2 class="sr-only">Hybrid search flow: keyword and vector search combined</h2>
+
+<div style="display:flex;flex-direction:column;gap:10px;padding:4px 0;">
+
+  <div class="card" style="background:var(--color-background-secondary);">
+    <p style="font-size:13px;font-weight:500;margin:0 0 4px;">Query input</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+      <span class="pill">query_text: "what is RAG?"</span>
+      <span class="pill">query_embedding: [0.12, -0.34, ...]</span>
+      <span class="pill">top_k: 5</span>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:13px;color:var(--color-text-tertiary);">↓ sent to OpenSearch as one hybrid query</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+    <div class="card" style="border-left:3px solid #378ADD;">
+      <p class="lane-title" style="color:#0C447C;">Keyword search (BM25)</p>
+      <p class="lane-sub">Finds docs that contain the actual words from your query. Great for exact terms, names, IDs.</p>
+      <div style="margin-top:8px;">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;">Raw score (0–∞)</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc A</span>
+            <div class="score-bar" style="width:80%;background:#B5D4F4;"></div><span>4.2</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc B</span>
+            <div class="score-bar" style="width:45%;background:#B5D4F4;"></div><span>2.1</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc C</span>
+            <div class="score-bar" style="width:20%;background:#B5D4F4;"></div><span>0.9</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid #1D9E75;">
+      <p class="lane-title" style="color:#085041;">Vector search (kNN)</p>
+      <p class="lane-sub">Finds docs whose meaning is closest to your query vector. Great for concepts and paraphrasing.</p>
+      <div style="margin-top:8px;">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;">Cosine similarity (0–1)</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc C</span>
+            <div class="score-bar" style="width:90%;background:#9FE1CB;"></div><span>0.91</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc A</span>
+            <div class="score-bar" style="width:65%;background:#9FE1CB;"></div><span>0.67</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+            <span style="min-width:60px;color:var(--color-text-secondary);">doc D</span>
+            <div class="score-bar" style="width:40%;background:#9FE1CB;"></div><span>0.42</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="border:0.5px solid var(--color-border-secondary);text-align:center;">
+    <p style="font-size:13px;font-weight:500;margin:0 0 4px;">nlp-search-pipeline</p>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin:0;">Normalizes both score ranges → 0 to 1, then fuses them with a weighted sum</p>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+      <span class="pill">normalize BM25 scores</span>
+      <span class="pill">normalize kNN scores</span>
+      <span class="pill">weighted combination</span>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:13px;color:var(--color-text-tertiary);">↓ top_k results returned (embedding field excluded)</div>
+
+  <div class="card" style="background:var(--color-background-secondary);">
+    <p style="font-size:13px;font-weight:500;margin:0 0 8px;">Final ranked results</p>
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+        <span class="tag" style="background:#E1F5EE;color:#085041;">#1</span>
+        <span>doc A</span><span style="color:var(--color-text-secondary);margin-left:auto;">high in both → top result</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+        <span class="tag" style="background:#E6F1FB;color:#0C447C;">#2</span>
+        <span>doc C</span><span style="color:var(--color-text-secondary);margin-left:auto;">best vector, weak keyword</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+        <span class="tag" style="background:#F1EFE8;color:#444441;">#3</span>
+        <span>doc B</span><span style="color:var(--color-text-secondary);margin-left:auto;">keyword only</span>
+      </div>
+    </div>
+  </div>
+
+</div>
